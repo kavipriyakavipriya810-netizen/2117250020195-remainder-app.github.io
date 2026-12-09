@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Reminder App — 21117250020195</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --surface: #1e293b;
+            --card: #ffffff;
+            --muted-bg: #f8fafc;
+            --text: #0f172a;
+            --muted: #475569;
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --accent: #16a34a;
+            --border: #e2e8f0;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+            background: var(--muted-bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        header {
+            background: linear-gradient(135deg, var(--bg) 0%, #1e3a8a 100%);
+            color: #ffffff;
+            padding: 56px 24px;
+            text-align: center;
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            border-radius: 999px;
+            padding: 6px 16px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+            margin-bottom: 16px;
+        }
+        header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        header p {
+            max-width: 760px;
+            margin: 0 auto 24px;
+            color: #cbd5e1;
+            font-size: 1.08rem;
+        }
+        .cta-row {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: transform 0.15s ease, background 0.15s ease;
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: #ffffff;
+        }
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+        .btn-outline {
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+        }
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        main {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 40px 20px 64px;
+        }
+        section {
+            margin-bottom: 44px;
+        }
+        h2 {
+            font-size: 1.55rem;
+            margin-bottom: 16px;
+            color: var(--bg);
+            border-left: 4px solid var(--primary);
+            padding-left: 12px;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 18px;
+        }
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+        }
+        .card h3 {
+            font-size: 1.08rem;
+            margin-bottom: 8px;
+            color: var(--primary-dark);
+        }
+        .card p, .card li {
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+        .card ul {
+            padding-left: 18px;
+        }
+        .pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .pill {
+            background: #e0e7ff;
+            color: #1e40af;
+            font-weight: 600;
+            font-size: 0.88rem;
+            padding: 6px 14px;
+            border-radius: 8px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        th, td {
+            text-align: left;
+            padding: 12px 14px;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.94rem;
+        }
+        th {
+            background: #f1f5f9;
+            font-weight: 700;
+            color: var(--bg);
+        }
+        pre {
+            background: var(--bg);
+            color: #e2e8f0;
+            padding: 16px;
+            border-radius: 10px;
+            overflow-x: auto;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        code {
+            font-family: Consolas, "Courier New", monospace;
+        }
+        footer {
+            background: var(--bg);
+            color: #94a3b8;
+            text-align: center;
+            padding: 24px 16px;
+            font-size: 0.9rem;
+        }
+        footer strong {
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="badge">Register Number: 21117250020195</div>
+        <h1>College Reminder App</h1>
+        <p>
+            A Smart College Reminder System built with Java Swing, MySQL JDBC, Java PriorityQueue,
+            automatic laptop audio alerts, and ESP32 + 16x2 I2C LCD hardware integration.
+        </p>
+        <div class="cta-row">
+            <a class="btn btn-primary" href="#overview">System Overview</a>
+            <a class="btn btn-outline" href="#hardware">ESP32 &amp; LCD Setup</a>
+            <a class="btn btn-outline" href="#run">Quick Start</a>
+            <a class="btn btn-outline" href="README.md">View README</a>
+        </div>
+    </header>
+
+    <main>
+        <section id="overview">
+            <h2>Core Capabilities</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Smart Task Management</h3>
+                    <p>Add, edit, search, filter, sort, and complete Assignments, Projects, Examinations, College Events, Record Submissions, and Seminars.</p>
+                </div>
+                <div class="card">
+                    <h3>PriorityQueue Scheduler</h3>
+                    <p>Orders scheduled alerts by earliest trigger date/time and priority rank using <code>PriorityQueue&lt;ReminderTask&gt;</code> on a background <code>ScheduledExecutorService</code>.</p>
+                </div>
+                <div class="card">
+                    <h3>Automatic Laptop Audio</h3>
+                    <p>Plays synthesized 16-bit PCM chimes automatically via <code>DesktopSoundPlayer</code> with <code>Toolkit.beep()</code> fallback when reminders fall due.</p>
+                </div>
+                <div class="card">
+                    <h3>ESP32 16x2 I2C LCD</h3>
+                    <p>Communicates over USB Serial (<code>jSerialComm</code> on <code>COM4</code>) to show active and due reminders on a 16x2 I2C LCD (<code>0x27</code>).</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Technology Stack</h2>
+            <div class="pills">
+                <span class="pill">Java 17</span>
+                <span class="pill">Java Swing + FlatLaf</span>
+                <span class="pill">Java PriorityQueue</span>
+                <span class="pill">MySQL 8 + JDBC</span>
+                <span class="pill">BCrypt Auth</span>
+                <span class="pill">jSerialComm 2.11</span>
+                <span class="pill">javax.sound.sampled</span>
+                <span class="pill">ESP32 DevKit V1</span>
+                <span class="pill">16x2 I2C LCD (PCF8574)</span>
+                <span class="pill">Maven &amp; JUnit 5</span>
+            </div>
+        </section>
+
+        <section id="hardware">
+            <h2>ESP32 Hardware &amp; Serial Configuration</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Component</th>
+                        <th>Module Pin</th>
+                        <th>ESP32 Pin</th>
+                        <th>Configuration</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>16x2 I2C LCD</td>
+                        <td>GND</td>
+                        <td>GND</td>
+                        <td>Common ground</td>
+                    </tr>
+                    <tr>
+                        <td>16x2 I2C LCD</td>
+                        <td>VCC</td>
+                        <td>VIN (5V)</td>
+                        <td>5V power for backlight &amp; contrast</td>
+                    </tr>
+                    <tr>
+                        <td>16x2 I2C LCD</td>
+                        <td>SDA</td>
+                        <td>GPIO 21</td>
+                        <td>I2C Data (auto-scans <code>0x27</code> / <code>0x3F</code>)</td>
+                    </tr>
+                    <tr>
+                        <td>16x2 I2C LCD</td>
+                        <td>SCL</td>
+                        <td>GPIO 22</td>
+                        <td>I2C Clock at <code>50–100 kHz</code></td>
+                    </tr>
+                    <tr>
+                        <td>USB Serial</td>
+                        <td>CP210x UART</td>
+                        <td>USB (COM4)</td>
+                        <td><code>115200</code> bps line-framed protocol</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section>
+            <h2>Architecture &amp; Database Overview</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Layered Java Packages</h3>
+                    <ul>
+                        <li><code>model</code> — Entities, enums, <code>ReminderTaskComparator</code></li>
+                        <li><code>database</code> &amp; <code>dao</code> — MySQL JDBC + transactions</li>
+                        <li><code>scheduler</code> &amp; <code>service</code> — PriorityQueue + alerts</li>
+                        <li><code>hardware</code> — <code>Esp32SerialManager</code> &amp; <code>SerialProtocol</code></li>
+                        <li><code>view</code> &amp; <code>demo</code> — Swing UI &amp; standalone manager</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Database &amp; Local Storage</h3>
+                    <ul>
+                        <li>MySQL schema: <code>database/schema.sql</code> (<code>college_reminder_db</code>)</li>
+                        <li>User setup script: <code>database/setup_user.sql</code></li>
+                        <li>6 tables: <code>users</code>, <code>reminders</code>, <code>reminder_schedules</code>, <code>completed_tasks</code>, <code>application_settings</code>, <code>notification_history</code></li>
+                        <li>Standalone local file (outside repo): <code>~/.college-reminder/simple_reminders.dat</code></li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Firmware &amp; Docs</h3>
+                    <ul>
+                        <li><code>firmware/esp32_reminder_controller/</code></li>
+                        <li><code>firmware/esp32_lcd_demo/</code> (includes I2C scanner)</li>
+                        <li><code>docs/ARCHITECTURE.md</code></li>
+                        <li><code>docs/HARDWARE_WIRING.md</code></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="run">
+            <h2>Quick Start</h2>
+            <pre><code># Run unit tests
+mvn clean test
+
+# Launch standalone manager (no MySQL required)
+.\run_simple_manager.cmd
+
+# Launch full MySQL + Swing desktop application
+mvn exec:java</code></pre>
+        </section>
+    </main>
+
+    <footer>
+        <strong>College Reminder App</strong> &bull; Register Number: <strong>21117250020195</strong> &bull;
+        <a href="https://github.com/kavipriyakavipriya810-netizen/2117250020195-remainder-app.github.io" style="color:#93c5fd;">GitHub Repository</a>
+    </footer>
+</body>
+</html>
